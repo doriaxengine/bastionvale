@@ -18,7 +18,7 @@ Open the folder in Doriax Editor and press **Play** on `Intro Scene`.
 | 1, 2, 3 or the build bar | Build a ballista, cannon or frost tower on the selected pad |
 | U or Upgrade | Upgrade the selected tower (twice at most) |
 | X, Delete or Sell | Sell the selected tower for 60% of what was spent on it |
-| Space, N or Send Now | Call the next wave early, the seconds left on the clock are paid as gold |
+| Space, N or Next wave | Call the next wave early, the seconds left on the clock are paid as gold |
 | F or the speed button | Play at double speed |
 | WASD / arrows, right or middle mouse drag | Move the camera |
 | Q / E | Turn the camera |
