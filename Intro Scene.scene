@@ -3,25 +3,40 @@ name: Intro Scene
 scene:
   backgroundColor: [0.62, 0.76, 0.93, 1]
   shadowQuality: high
+  clusteredLighting: false
+  computeSkinning: false
   meshLodEnabled: false
   meshLodThreshold: 1
   depthPrepassEnabled: false
   lightState: on
   globalIlluminationIntensity: 0.42
   globalIlluminationColor: [0.95, 0.97, 1]
+  skyLightingIntensity: 1
+  skyLightingColor: [1, 1, 1]
   ambientLight2DIntensity: 1
   ambientLight2DColor: [1, 1, 1]
   shadow2DQuality: low
-  ssaoEnabled: false
-  ssaoRadius: 0.5
-  ssaoIntensity: 1
-  ssaoBias: 0.025
+  gtaoEnabled: false
+  gtaoRadius: 0.5
+  gtaoIntensity: 1
+  gtaoThinOccluders: 1
+  gtaoHalfResolution: false
   ssrEnabled: false
   ssrMaxDistance: 8
   ssrThickness: 0.5
   ssrMaxSteps: 48
   ssrIntensity: 1
   ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  gtaoFilterPath: auto
+  bloomFilterPath: auto
+  toneMapping: none
   gravity2D: [0, -9.81]
   gravity3D: [0, -9.81, 0]
   fixedResolutionEnabled: false
@@ -31,12 +46,14 @@ scene:
   enableUIEvents: not_set
 sceneType: scene_3d
 mainCamera: 1116
+visibilityInherited: true
 maxValues:
   maxSubmeshes: 2
   maxTilemapTilesRect: 0
   maxTilemapTiles: 0
   maxExternalBuffers: 5
   maxSpriteFrames: 0
+  maxContainerBoxes: 0
   maxBones: 128
   maxShapes2D: 0
   maxShapePoints2D: 0
@@ -49,11 +66,35 @@ shaderKeys:
   - type: mesh
     properties: 5338
   - type: mesh
+    properties: 5370
+  - type: mesh
     properties: 33558874
+  - type: mesh
+    properties: 33558906
   - type: mesh
     properties: 33821018
   - type: mesh
+    properties: 33821050
+  - type: mesh
     properties: 134353114
+  - type: mesh
+    properties: 134353146
+  - type: mesh
+    properties: 268440794
+  - type: mesh
+    properties: 268440826
+  - type: mesh
+    properties: 301994330
+  - type: mesh
+    properties: 301994362
+  - type: mesh
+    properties: 302256474
+  - type: mesh
+    properties: 302256506
+  - type: mesh
+    properties: 402788570
+  - type: mesh
+    properties: 402788602
   - type: sky
   - type: depth
   - type: depth
@@ -61,6 +102,15 @@ shaderKeys:
   - type: depth
     properties: 64
   - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
+  - type: bloomdowncompute
+  - type: bloomdowncompute
+    properties: 1
+  - type: pointparticles
+  - type: pointparticles
+    properties: 1
 childScenes:
   - id: 3078221722
     startActive: true
@@ -160,6 +210,15 @@ entities:
         density: 0.01
         linearStart: 90
         linearEnd: 260
+        skyBlend: 0
+        heightEnabled: false
+        baseHeight: 0
+        heightFalloff: 0.1
+        volumetricEnabled: false
+        volumetricTemporal: true
+        volumetricDistance: 100
+        volumetricAnisotropy: 0.5
+        volumetricQuality: low
   - type: Entity
     entity: 1002
     name: Sky
@@ -177,6 +236,7 @@ entities:
           wrapV: repeat
           releaseDataAfterLoad: true
         color: [1, 1, 1, 1]
+        intensity: 1
         rotation: 0
         visible: true
   - type: Entity
@@ -234,9 +294,11 @@ entities:
         shadows: true
         automaticShadowCamera: true
         shadowBias: 0.002
+        shadowNormalBias: 2
         mapResolution: 2048
         shadowCameraNearFar: [0.3, 100]
         numShadowCascades: 3
+        shadowCascadeBlend: false
   - type: Entity
     entity: 1004
     name: Terrain
@@ -397,8 +459,8 @@ entities:
           min: [-65, 0, -65]
           max: [65, 16, 65]
         verticesAABB:
-          min: [0, 0, 0]
-          max: [0, 0, 0]
+          min: [-65, 0, -65]
+          max: [65, 16, 65]
         worldAABB:
           min: [-65, 0, -65]
           max: [65, 16, 65]
@@ -871,7 +933,7 @@ entities:
               max: [0.175, 0.532, 0.175]
             worldAABB:
               min: [2.8047278, 2.85, 28.804728]
-              max: [5.1952724, 5.51, 31.195272]
+              max: [5.195272, 5.51, 31.195272]
             receiveLights: true
             receiveIBL: false
             castShadows: true
@@ -1125,7 +1187,7 @@ entities:
               min: [-0.25, 0, -0.25]
               max: [0.25, 0.76, 0.25]
             worldAABB:
-              min: [50.262318, 2.85, -17.737684]
+              min: [50.262318, 2.85, -17.737682]
               max: [53.737682, 7.41, -14.262316]
             receiveLights: true
             receiveIBL: false
@@ -1380,8 +1442,8 @@ entities:
               min: [-0.43387473, -4.5119463e-17, -0.41781396]
               max: [0.45830482, 0.4145461, 0.44152346]
             worldAABB:
-              min: [17.369059, 2.85, 25.340546]
-              max: [22.779493, 4.7154574, 30.696886]
+              min: [17.36906, 2.85, 25.340546]
+              max: [22.779493, 4.7154574, 30.696884]
             receiveLights: true
             receiveIBL: false
             castShadows: true
@@ -1550,8 +1612,8 @@ entities:
               min: [-0.25, 0, -0.25]
               max: [0.25, 0.76, 0.25]
             worldAABB:
-              min: [43.886753, 2.85, 23.886753]
-              max: [48.113247, 7.41, 28.113247]
+              min: [43.886753, 2.85, 23.886751]
+              max: [48.113247, 7.41, 28.113249]
             receiveLights: true
             receiveIBL: false
             castShadows: true
@@ -1775,30 +1837,6 @@ entities:
             billboard: false
             fakeBillboard: false
             cylindricalBillboard: false
-          mesh:
-            submeshes: ~
-            normAdjustJoint: 1
-            normAdjustWeight: 1
-            aabb:
-              min: [0, 0, 0]
-              max: [0, 0, 0]
-            verticesAABB:
-              min: [0, 0, 0]
-              max: [0, 0, 0]
-            worldAABB:
-              min: [18, 10, 26]
-              max: [18, 10, 26]
-            receiveLights: true
-            receiveIBL: false
-            castShadows: true
-            receiveShadows: true
-            lodEnabled: true
-            lodBias: 1
-            renderInReflectionProbes: true
-            shadowsBillboard: true
-            transparent: false
-            cullingMode: back
-            windingOrder: ccw
           model:
             filename: models/td/enemy-ufo-b-weapon.glb
             skeleton: 0
@@ -2181,30 +2219,6 @@ entities:
             billboard: false
             fakeBillboard: false
             cylindricalBillboard: false
-          mesh:
-            submeshes: ~
-            normAdjustJoint: 1
-            normAdjustWeight: 1
-            aabb:
-              min: [0, 0, 0]
-              max: [0, 0, 0]
-            verticesAABB:
-              min: [0, 0, 0]
-              max: [0, 0, 0]
-            worldAABB:
-              min: [20, 24, 30]
-              max: [20, 24, 30]
-            receiveLights: true
-            receiveIBL: false
-            castShadows: true
-            receiveShadows: true
-            lodEnabled: true
-            lodBias: 1
-            renderInReflectionProbes: true
-            shadowsBillboard: true
-            transparent: false
-            cullingMode: back
-            windingOrder: ccw
           model:
             filename: models/td/enemy-ufo-d-weapon.glb
             skeleton: 0
@@ -2283,8 +2297,8 @@ entities:
                   min: [-0.4746912, 0, -0.47499996]
                   max: [0.4746912, 0.5923333, 0.47499996]
                 worldAABB:
-                  min: [17.72, 24, 27.721481]
-                  max: [22.28, 26.8432, 32.27852]
+                  min: [17.720001, 24, 27.721481]
+                  max: [22.279999, 26.8432, 32.27852]
                 receiveLights: true
                 receiveIBL: false
                 castShadows: true
@@ -2560,7 +2574,6 @@ entities:
               normalized: true
               perInstance: false
           data: AAABAAIAAAACAAMA
-        eBuffers: ~
         submeshes:
           - material:
               baseColorFactor: [1, 1, 1, 1]
@@ -2620,135 +2633,6 @@ entities:
             hasMorphTarget: false
             hasMorphNormal: false
             hasMorphTangent: false
-        bonesMatrix:
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-          - [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
         normAdjustJoint: 1
         normAdjustWeight: 1
         aabb:
@@ -2771,3 +2655,4 @@ entities:
         transparent: false
         cullingMode: back
         windingOrder: ccw
+shaderKeysHash: 476b850acd1491ceadf7887b1858c69f18f461ed

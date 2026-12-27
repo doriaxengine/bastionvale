@@ -3,25 +3,40 @@ name: Title Menu
 scene:
   backgroundColor: [0, 0, 0, 0]
   shadowQuality: low
+  clusteredLighting: false
+  computeSkinning: false
   meshLodEnabled: false
   meshLodThreshold: 1
   depthPrepassEnabled: false
   lightState: off
   globalIlluminationIntensity: 0.1
   globalIlluminationColor: [1, 1, 1]
+  skyLightingIntensity: 1
+  skyLightingColor: [1, 1, 1]
   ambientLight2DIntensity: 1
   ambientLight2DColor: [1, 1, 1]
   shadow2DQuality: low
-  ssaoEnabled: false
-  ssaoRadius: 0.5
-  ssaoIntensity: 1
-  ssaoBias: 0.025
+  gtaoEnabled: false
+  gtaoRadius: 0.5
+  gtaoIntensity: 1
+  gtaoThinOccluders: 1
+  gtaoHalfResolution: false
   ssrEnabled: false
   ssrMaxDistance: 8
   ssrThickness: 0.5
   ssrMaxSteps: 48
   ssrIntensity: 1
   ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  gtaoFilterPath: auto
+  bloomFilterPath: auto
+  toneMapping: none
   gravity2D: [0, -9.81]
   gravity3D: [0, -9.81, 0]
   fixedResolutionEnabled: false
@@ -31,12 +46,14 @@ scene:
   enableUIEvents: not_set
 sceneType: scene_ui
 mainCamera: 0
+visibilityInherited: true
 maxValues:
   maxSubmeshes: 0
   maxTilemapTilesRect: 0
   maxTilemapTiles: 0
   maxExternalBuffers: 0
   maxSpriteFrames: 0
+  maxContainerBoxes: 0
   maxBones: 0
   maxShapes2D: 0
   maxShapePoints2D: 0
@@ -51,6 +68,12 @@ shaderKeys:
   - type: ui
     properties: 9
   - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
+  - type: bloomdowncompute
+  - type: bloomdowncompute
+    properties: 1
 entities:
   - type: Entity
     entity: 1001
@@ -94,22 +117,14 @@ entities:
         cylindricalBillboard: false
       ui:
         primitiveType: triangles
-        vertexCount: 72
+        vertexCount: 66
         aabb:
           min: [0, 0, 0]
           max: [449, 78.52231, 0]
         worldAABB:
           min: [64, 44, 0]
           max: [513, 122.52231, 0]
-        texture:
-          textureType: 2D
-          source: id
-          id: fonts/LilitaOne-Regular.ttf|96#14
-          minFilter: linear
-          magFilter: linear
-          wrapU: repeat
-          wrapV: repeat
-          releaseDataAfterLoad: false
+        texture: ~
         color: [0.04373503, 0.017641954, 0.00699541, 1]
         automaticFlipY: true
         flipY: false
@@ -132,7 +147,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [0, 0, 0, 0]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       text:
@@ -166,22 +182,14 @@ entities:
         cylindricalBillboard: false
       ui:
         primitiveType: triangles
-        vertexCount: 72
+        vertexCount: 66
         aabb:
           min: [0, 0, 0]
           max: [449, 78.52231, 0]
         worldAABB:
           min: [60, 38, 0]
           max: [509, 116.52231, 0]
-        texture:
-          textureType: 2D
-          source: id
-          id: fonts/LilitaOne-Regular.ttf|96#14
-          minFilter: linear
-          magFilter: linear
-          wrapU: repeat
-          wrapV: repeat
-          releaseDataAfterLoad: false
+        texture: ~
         color: [1, 0.9046612, 0.73046076, 1]
         automaticFlipY: true
         flipY: false
@@ -204,7 +212,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [0, 0, 0, 0]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       text:
@@ -276,7 +285,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [130, 226, 388, 16]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -307,22 +317,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 174
+            vertexCount: 144
             aabb:
               min: [0, 0, 0]
               max: [256, 23.380577, 0]
             worldAABB:
               min: [146, 170, 0]
               max: [402, 193.38058, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|24#38
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.06847817, 0.027320892, 0.010329823, 1]
             automaticFlipY: true
             flipY: false
@@ -345,7 +347,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [130, 226, 388, 16]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -417,7 +420,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [126.00001, 306, 398, 100]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -501,22 +505,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 60
+            vertexCount: 54
             aabb:
               min: [0, 0, 0]
               max: [137, 28.455818, 0]
             worldAABB:
               min: [82, 256, 0]
               max: [219, 284.4558, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|34#17
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -539,7 +535,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [126.00001, 306, 398, 100]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -611,7 +608,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [134, 352, 31.999985, 32.00003]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -679,7 +677,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [169.99998, 352, 32, 32.00003]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -747,7 +746,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [206.00002, 352, 31.999985, 32.00003]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -777,22 +777,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 84
+            vertexCount: 72
             aabb:
               min: [0, 0, 0]
               max: [104, 19.342957, 0]
             worldAABB:
               min: [84, 340, 0]
               max: [188, 359.34296, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|19#34
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -815,7 +807,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [126.00001, 306, 398, 100]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -916,6 +909,7 @@ entities:
             scalePressed: 0.96
             transitionTime: 0.08
             disabled: false
+            focusable: true
           uilayout:
             width: 150
             height: 58
@@ -933,7 +927,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [381.99997, 339, 126.00003, 34]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: false
           image:
@@ -994,15 +989,7 @@ entities:
                 worldAABB:
                   min: [372, 290, 0]
                   max: [418, 317.6107, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|28#13
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -1025,7 +1012,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [381.99997, 339, 126.00003, 34]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -1059,22 +1047,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 3
+            vertexCount: 6
             aabb:
               min: [0, 0, 0]
-              max: [0, 14.535433, 0]
+              max: [0, 0, 0]
             worldAABB:
               min: [84, 340, 0]
-              max: [84, 354.53543, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|18#21
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+              max: [84, 340, 0]
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -1097,7 +1077,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [126.00001, 306, 398, 100]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1169,7 +1150,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [126.00001, 454, 398, 100]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -1253,22 +1235,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 72
+            vertexCount: 66
             aabb:
               min: [0, 0, 0]
               max: [159, 28.455818, 0]
             worldAABB:
               min: [82, 404, 0]
               max: [241, 432.4558, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|34#17
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -1291,7 +1265,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [126.00001, 454, 398, 100]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1363,7 +1338,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [134, 500.00003, 31.999985, 31.99997]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -1431,7 +1407,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [169.99998, 500.00003, 32, 31.99997]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -1499,7 +1476,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [206.00002, 500.00003, 31.999985, 31.99997]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -1529,22 +1507,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 84
+            vertexCount: 72
             aabb:
               min: [0, 0, 0]
               max: [104, 19.342957, 0]
             worldAABB:
               min: [84, 488, 0]
               max: [188, 507.34296, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|19#34
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -1567,7 +1537,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [126.00001, 454, 398, 100]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1668,6 +1639,7 @@ entities:
             scalePressed: 0.96
             transitionTime: 0.08
             disabled: false
+            focusable: true
           uilayout:
             width: 150
             height: 58
@@ -1685,7 +1657,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [381.99997, 487.00003, 126.00003, 33.99997]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: false
           image:
@@ -1746,15 +1719,7 @@ entities:
                 worldAABB:
                   min: [372, 438, 0]
                   max: [418, 465.6107, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|28#13
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -1777,7 +1742,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [381.99997, 487.00003, 126.00003, 33.99997]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -1811,22 +1777,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 120
+            vertexCount: 102
             aabb:
               min: [0, 0, 0]
               max: [136, 15.535433, 0]
             worldAABB:
               min: [200, 454, 0]
               max: [336, 469.53543, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|18#21
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -1849,7 +1807,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [126.00001, 454, 398, 100]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1950,6 +1909,7 @@ entities:
         scalePressed: 0.96
         transitionTime: 0.08
         disabled: false
+        focusable: true
       uilayout:
         width: 190
         height: 56
@@ -1967,7 +1927,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [122.00001, 621, 166, 0]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: false
       image:
@@ -2028,15 +1989,7 @@ entities:
             worldAABB:
               min: [133, 637, 0]
               max: [177, 662.9956, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|26#25
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -2059,7 +2012,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [122.00001, 621, 166, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -2131,7 +2085,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [856, 621, 188, 0]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -2162,22 +2117,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 216
+            vertexCount: 174
             aabb:
               min: [0, 0, 0]
               max: [258, 20.150482, 0]
             worldAABB:
               min: [812, 594, 0]
               max: [1070, 614.1505, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|20#36
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -2200,7 +2147,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [856, 621, 188, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -2234,22 +2182,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 240
+            vertexCount: 198
             aabb:
               min: [0, 0, 0]
               max: [292, 20.150482, 0]
             worldAABB:
               min: [812, 622, 0]
               max: [1104, 642.1505, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|20#36
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -2272,7 +2212,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [856, 621, 188, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -2306,22 +2247,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 240
+            vertexCount: 192
             aabb:
               min: [0, 0, 0]
               max: [309, 20.150482, 0]
             worldAABB:
               min: [812, 650, 0]
               max: [1121, 670.1505, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|20#36
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -2344,7 +2277,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [856, 621, 188, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -2389,3 +2323,4 @@ entities:
                 ptrTypeName: Button
                 value: 1024
                 defaultValue: 0
+shaderKeysHash: e07ca0b66a34baa86392a3cc2ff9600de58b4f6b

@@ -3,25 +3,40 @@ name: Loading Scene
 scene:
   backgroundColor: [0, 0, 0, 0]
   shadowQuality: low
+  clusteredLighting: false
+  computeSkinning: false
   meshLodEnabled: false
   meshLodThreshold: 1
   depthPrepassEnabled: false
   lightState: off
   globalIlluminationIntensity: 0.1
   globalIlluminationColor: [1, 1, 1]
+  skyLightingIntensity: 1
+  skyLightingColor: [1, 1, 1]
   ambientLight2DIntensity: 1
   ambientLight2DColor: [1, 1, 1]
   shadow2DQuality: low
-  ssaoEnabled: false
-  ssaoRadius: 0.5
-  ssaoIntensity: 1
-  ssaoBias: 0.025
+  gtaoEnabled: false
+  gtaoRadius: 0.5
+  gtaoIntensity: 1
+  gtaoThinOccluders: 1
+  gtaoHalfResolution: false
   ssrEnabled: false
   ssrMaxDistance: 8
   ssrThickness: 0.5
   ssrMaxSteps: 48
   ssrIntensity: 1
   ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  gtaoFilterPath: auto
+  bloomFilterPath: auto
+  toneMapping: none
   gravity2D: [0, -9.81]
   gravity3D: [0, -9.81, 0]
   fixedResolutionEnabled: false
@@ -31,12 +46,14 @@ scene:
   enableUIEvents: not_set
 sceneType: scene_ui
 mainCamera: 0
+visibilityInherited: true
 maxValues:
   maxSubmeshes: 0
   maxTilemapTilesRect: 0
   maxTilemapTiles: 0
   maxExternalBuffers: 0
   maxSpriteFrames: 0
+  maxContainerBoxes: 0
   maxBones: 0
   maxShapes2D: 0
   maxShapePoints2D: 0
@@ -51,6 +68,12 @@ shaderKeys:
   - type: ui
     properties: 9
   - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
+  - type: bloomdowncompute
+  - type: bloomdowncompute
+    properties: 1
 entities:
   - type: Entity
     entity: 1001
@@ -103,7 +126,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [50, 50, 994, 571]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -171,7 +195,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [446, 331, 488, 157.99997]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -209,15 +234,7 @@ entities:
             worldAABB:
               min: [576, 291, 0]
               max: [705, 334.53107, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|44#12
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -240,7 +257,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [446, 331, 488, 157.99997]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -312,7 +330,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [489, 415.00003, 402, 22]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -381,7 +400,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [489, 415.00003, 402, 22]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -411,22 +431,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 252
+            vertexCount: 216
             aabb:
               min: [0, 0, 0]
               max: [305, 19.342957, 0]
             worldAABB:
               min: [488, 412, 0]
               max: [793, 431.34296, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|19#31
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -449,7 +461,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [446, 331, 488, 157.99997]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -494,3 +507,4 @@ entities:
                 ptrTypeName: Image
                 value: 1005
                 defaultValue: 0
+shaderKeysHash: 770df9a6b24304fb8ef4361cabf90643665d247a

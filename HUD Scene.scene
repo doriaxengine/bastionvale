@@ -3,25 +3,40 @@ name: HUD Scene
 scene:
   backgroundColor: [0, 0, 0, 0]
   shadowQuality: low
+  clusteredLighting: false
+  computeSkinning: false
   meshLodEnabled: false
   meshLodThreshold: 1
   depthPrepassEnabled: false
   lightState: off
   globalIlluminationIntensity: 0.1
   globalIlluminationColor: [1, 1, 1]
+  skyLightingIntensity: 1
+  skyLightingColor: [1, 1, 1]
   ambientLight2DIntensity: 1
   ambientLight2DColor: [1, 1, 1]
   shadow2DQuality: low
-  ssaoEnabled: false
-  ssaoRadius: 0.5
-  ssaoIntensity: 1
-  ssaoBias: 0.025
+  gtaoEnabled: false
+  gtaoRadius: 0.5
+  gtaoIntensity: 1
+  gtaoThinOccluders: 1
+  gtaoHalfResolution: false
   ssrEnabled: false
   ssrMaxDistance: 8
   ssrThickness: 0.5
   ssrMaxSteps: 48
   ssrIntensity: 1
   ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  gtaoFilterPath: auto
+  bloomFilterPath: auto
+  toneMapping: none
   gravity2D: [0, -9.81]
   gravity3D: [0, -9.81, 0]
   fixedResolutionEnabled: false
@@ -31,12 +46,14 @@ scene:
   enableUIEvents: not_set
 sceneType: scene_ui
 mainCamera: 0
+visibilityInherited: true
 maxValues:
   maxSubmeshes: 0
   maxTilemapTilesRect: 0
   maxTilemapTiles: 0
   maxExternalBuffers: 0
   maxSpriteFrames: 0
+  maxContainerBoxes: 0
   maxBones: 0
   maxShapes2D: 0
   maxShapePoints2D: 0
@@ -51,6 +68,12 @@ shaderKeys:
   - type: ui
     properties: 9
   - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
+  - type: bloomdowncompute
+  - type: bloomdowncompute
+    properties: 1
 entities:
   - type: Entity
     entity: 1158
@@ -290,7 +313,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [81.99999, 77.99999, 268, 72.00002]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -359,7 +383,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [80.00001, 70, 46, 45.999992]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -396,15 +421,7 @@ entities:
             worldAABB:
               min: [84, 24, 0]
               max: [114, 49.225723, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|30#19
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -427,7 +444,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [81.99999, 77.99999, 268, 72.00002]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -499,7 +517,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [200.99998, 84.00001, 142.00002, 17.999992]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -568,7 +587,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [200.99998, 84.00001, 142.00002, 17.999992]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -636,7 +656,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [81.99999, 117.99999, 42, 42.000008]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -673,15 +694,7 @@ entities:
             worldAABB:
               min: [84, 70, 0]
               max: [125, 95.22572, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|30#19
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.6444797, 0.10224173, 1]
             automaticFlipY: true
             flipY: false
@@ -704,7 +717,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [81.99999, 77.99999, 268, 72.00002]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -776,7 +790,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [561, 77.99999, 257.99994, 54.000008]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -807,22 +822,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 66
+            vertexCount: 48
             aabb:
               min: [0, 0, 0]
               max: [128, 25.225721, 0]
             worldAABB:
               min: [576, 22, 0]
               max: [704, 47.225723, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|30#19
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -845,7 +852,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [561, 77.99999, 257.99994, 54.000008]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -879,22 +887,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 72
+            vertexCount: 60
             aabb:
               min: [0, 0, 0]
               max: [92, 17.958006, 0]
             worldAABB:
               min: [594, 62, 0]
               max: [686, 79.95801, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|21#19
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -917,7 +917,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [561, 77.99999, 257.99994, 54.000008]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1036,7 +1037,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [1044, 72, 0, 44.000008]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: false
       image:
@@ -1090,22 +1092,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 3
+            vertexCount: 6
             aabb:
               min: [0, 0, 0]
-              max: [0, 19.380577, 0]
+              max: [0, 0, 0]
             worldAABB:
               min: [1231, 31, 0]
-              max: [1231, 50.380577, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|24#37
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+              max: [1231, 31, 0]
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -1128,7 +1122,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [1044, 72, 0, 44.000008]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1200,7 +1195,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [1044, 75.00001, 0, 35.999992]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -1315,7 +1311,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [1044, 72, 0, 44.000008]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: false
       image:
@@ -1376,15 +1373,7 @@ entities:
             worldAABB:
               min: [1144, 29, 0]
               max: [1167, 52.610672, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|28#7
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -1407,7 +1396,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [1044, 72, 0, 44.000008]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1479,7 +1469,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [426, 232.00002, 528, 21.999985]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -1503,29 +1494,21 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [147, 12, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [507, 178, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 162
+            vertexCount: 138
             aabb:
               min: [0, 0, 0]
               max: [266, 25.995626, 0]
             worldAABB:
               min: [507, 178, 0]
               max: [773, 203.99562, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|26#19
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.06847817, 0.027320892, 0.010329823, 1]
             automaticFlipY: true
             flipY: false
@@ -1548,7 +1531,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [426, 176, 528, 22.000015]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1620,7 +1604,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [470.99997, 621, 438.00003, 0]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -1651,22 +1636,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 204
+            vertexCount: 162
             aabb:
               min: [0, 0, 0]
               max: [267, 21.765528, 0]
             worldAABB:
               min: [507, 663, 0]
               max: [774, 684.7655, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|22#28
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -1689,7 +1666,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [470.99997, 621, 438.00003, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -1761,7 +1739,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [440.99997, 621, 498.00003, 0]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -1785,7 +1764,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [16, 12, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [391, 582, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -1877,7 +1856,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [451.00003, 621, 137.99997, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: false
           image:
@@ -1924,7 +1904,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [80, 80, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [471, 662, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -1938,15 +1918,7 @@ entities:
                 worldAABB:
                   min: [471, 662, 0]
                   max: [494, 680.7655, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|22#28
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -1969,7 +1941,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [451.00003, 621, 137.99997, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -1996,7 +1969,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [48, 4, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [439, 586, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2041,7 +2014,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [489, 621, 62, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -2064,7 +2038,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [54, 64, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [445, 646, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2078,15 +2052,7 @@ entities:
                 worldAABB:
                   min: [445, 646, 0]
                   max: [496, 661.53546, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|18#20
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -2109,7 +2075,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [451.00003, 621, 137.99997, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -2136,7 +2103,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [45, 78, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [436, 660, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2181,7 +2148,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [485.99997, 621, 24, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -2204,7 +2172,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [186, 12, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [561, 582, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -2296,7 +2264,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [621, 621, 138, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: false
           image:
@@ -2343,7 +2312,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [77, 80, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [638, 662, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2357,15 +2326,7 @@ entities:
                 worldAABB:
                   min: [638, 662, 0]
                   max: [666, 680.7655, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|22#28
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -2388,7 +2349,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [621, 621, 138, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -2415,7 +2377,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [48, 4, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [609, 586, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2460,7 +2422,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [659, 621, 62, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -2483,7 +2446,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [54, 64, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [615, 646, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2497,15 +2460,7 @@ entities:
                 worldAABB:
                   min: [615, 646, 0]
                   max: [666, 661.53546, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|18#20
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -2528,7 +2483,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [621, 621, 138, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -2555,7 +2511,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [45, 78, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [606, 660, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2600,7 +2556,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [656.00006, 621, 23.999878, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -2623,7 +2580,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [356, 12, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [731, 582, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -2715,7 +2672,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [791, 621, 138, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: false
           image:
@@ -2762,7 +2720,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [81, 80, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [812, 662, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2776,15 +2734,7 @@ entities:
                 worldAABB:
                   min: [812, 662, 0]
                   max: [833, 680.7655, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|22#28
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -2807,7 +2757,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [791, 621, 138, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -2834,7 +2785,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [48, 4, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [779, 586, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -2879,7 +2830,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [829, 621, 62, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -2902,29 +2854,21 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [40, 64, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [771, 646, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
                 cylindricalBillboard: false
               ui:
                 primitiveType: triangles
-                vertexCount: 66
+                vertexCount: 60
                 aabb:
                   min: [0, 0, 0]
                   max: [79, 15.535433, 0]
                 worldAABB:
                   min: [771, 646, 0]
                   max: [850, 661.53546, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|18#20
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -2947,7 +2891,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [791, 621, 138, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -2974,7 +2919,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [45, 78, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [776, 660, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -3019,7 +2964,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [826, 621, 23.999939, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -3087,7 +3033,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [385.99997, 621, 608, 0]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: true
       image:
@@ -3111,7 +3058,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [14, 13, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [334, 583, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -3156,7 +3103,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [400, 621, 77.99997, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -3180,7 +3128,7 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [11, 11, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [345, 594, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
@@ -3225,7 +3173,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [395, 621, 88, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               image:
@@ -3248,7 +3197,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [140, 16, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [460, 586, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -3262,15 +3211,7 @@ entities:
             worldAABB:
               min: [460, 586, 0]
               max: [546, 611.2257, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|30#19
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -3293,7 +3234,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [385.99997, 621, 608, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -3320,7 +3262,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [140, 56, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [460, 626, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -3365,7 +3307,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [509.99997, 621, 25.99997, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -3388,7 +3331,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [170, 56, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [490, 626, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -3433,7 +3376,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [540, 621, 25.999939, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -3456,7 +3400,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [200, 56, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [520, 626, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -3501,7 +3445,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [570, 621, 25.999939, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           image:
@@ -3524,29 +3469,21 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [140, 94, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [460, 664, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 204
+            vertexCount: 150
             aabb:
               min: [0, 0, 0]
               max: [235, 19.342957, 0]
             worldAABB:
               min: [460, 664, 0]
               max: [695, 683.34296, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|19#29
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
             flipY: false
@@ -3569,7 +3506,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [385.99997, 621, 608, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -3596,7 +3534,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [450, 14, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [770, 584, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -3688,7 +3626,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [832, 621, 152, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: false
           image:
@@ -3735,29 +3674,21 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [38, 12, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [808, 596, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
                 cylindricalBillboard: false
               ui:
                 primitiveType: triangles
-                vertexCount: 66
+                vertexCount: 54
                 aabb:
                   min: [0, 0, 0]
                   max: [100, 21.765528, 0]
                 worldAABB:
                   min: [808, 596, 0]
                   max: [908, 617.7655, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|22#28
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [0.06847817, 0.027320892, 0.010329823, 1]
                 automaticFlipY: true
                 flipY: false
@@ -3780,7 +3711,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [832, 621, 152, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -3807,7 +3739,7 @@ entities:
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [450, 72, 0, 1]]
             modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [770, 642, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            visible: false
+            visible: true
             billboardRotation: [1, 0, 0, 0]
             billboard: false
             fakeBillboard: false
@@ -3899,7 +3831,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [832, 621, 152, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: false
           image:
@@ -3946,29 +3879,21 @@ entities:
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [59, 12, 0, 1]]
                 modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [829, 654, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                visible: false
+                visible: true
                 billboardRotation: [1, 0, 0, 0]
                 billboard: false
                 fakeBillboard: false
                 cylindricalBillboard: false
               ui:
                 primitiveType: triangles
-                vertexCount: 48
+                vertexCount: 36
                 aabb:
                   min: [0, 0, 0]
                   max: [58, 18.765528, 0]
                 worldAABB:
                   min: [829, 654, 0]
                   max: [887, 672.7655, 0]
-                texture:
-                  textureType: 2D
-                  source: id
-                  id: fonts/LilitaOne-Regular.ttf|22#28
-                  minFilter: linear
-                  magFilter: linear
-                  wrapU: repeat
-                  wrapV: repeat
-                  releaseDataAfterLoad: false
+                texture: ~
                 color: [1, 0.9046612, 0.73046076, 1]
                 automaticFlipY: true
                 flipY: false
@@ -3991,7 +3916,8 @@ entities:
                 usingAnchors: true
                 panel: 0
                 containerBoxIndex: -1
-                scissor: [832, 621, 152, 0]
+                expand: true
+                stretch: 1
                 ignoreScissor: true
                 ignoreEvents: true
               text:
@@ -4110,7 +4036,8 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [1044, 621, 0, 0]
+        expand: true
+        stretch: 1
         ignoreScissor: false
         ignoreEvents: false
       image:
@@ -4164,22 +4091,14 @@ entities:
             cylindricalBillboard: false
           ui:
             primitiveType: triangles
-            vertexCount: 84
+            vertexCount: 66
             aabb:
               min: [0, 0, 0]
               max: [140, 20.380577, 0]
             worldAABB:
               min: [1074, 657, 0]
               max: [1214, 677.38055, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|24#37
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [1, 0.9046612, 0.73046076, 1]
             automaticFlipY: true
             flipY: false
@@ -4202,7 +4121,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [1044, 621, 0, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: true
             ignoreEvents: true
           text:
@@ -4355,7 +4275,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [556, 168.00002, 268, 20]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           image:
@@ -4423,7 +4344,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [549, 159.00002, 38, 37.999985]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           image:
@@ -4460,15 +4382,7 @@ entities:
             worldAABB:
               min: [539, 114, 0]
               max: [561, 132.76553, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|22#28
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.06847817, 0.027320892, 0.010329823, 1]
             automaticFlipY: true
             flipY: false
@@ -4491,7 +4405,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [0, 0, 0, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           text:
@@ -4563,7 +4478,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [620.99994, 159.00002, 38.00006, 37.999985]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           image:
@@ -4600,15 +4516,7 @@ entities:
             worldAABB:
               min: [611, 114, 0]
               max: [633, 132.76553, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|22#28
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.06847817, 0.027320892, 0.010329823, 1]
             automaticFlipY: true
             flipY: false
@@ -4631,7 +4539,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [0, 0, 0, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           text:
@@ -4703,7 +4612,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [693, 159.00002, 38.00006, 37.999985]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           image:
@@ -4740,15 +4650,7 @@ entities:
             worldAABB:
               min: [683, 114, 0]
               max: [705, 132.76553, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|22#28
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.06847817, 0.027320892, 0.010329823, 1]
             automaticFlipY: true
             flipY: false
@@ -4771,7 +4673,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [0, 0, 0, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           text:
@@ -4843,7 +4746,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [765, 159.00002, 37.99994, 37.999985]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           image:
@@ -4880,15 +4784,7 @@ entities:
             worldAABB:
               min: [755, 114, 0]
               max: [777, 132.76553, 0]
-            texture:
-              textureType: 2D
-              source: id
-              id: fonts/LilitaOne-Regular.ttf|22#28
-              minFilter: linear
-              magFilter: linear
-              wrapU: repeat
-              wrapV: repeat
-              releaseDataAfterLoad: false
+            texture: ~
             color: [0.06847817, 0.027320892, 0.010329823, 1]
             automaticFlipY: true
             flipY: false
@@ -4911,7 +4807,8 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [0, 0, 0, 0]
+            expand: true
+            stretch: 1
             ignoreScissor: false
             ignoreEvents: true
           text:
@@ -4924,3 +4821,4 @@ entities:
             fixedHeight: false
             pivotBaseline: false
             pivotCentered: false
+shaderKeysHash: 86d2ff2b40f60ce2304940c29bdfacddc89290a1
