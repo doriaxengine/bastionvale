@@ -33,7 +33,6 @@ function WavePreview:init()
     RegisterEngineEvent(self, "onUpdate")
 end
 
--- each part on its own: a parent made visible would show the unused slots too
 function WavePreview:show(wave)
     self.background.visible = wave ~= nil
     for i, slot in ipairs(self.slots) do
