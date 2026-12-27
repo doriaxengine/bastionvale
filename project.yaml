@@ -13,6 +13,8 @@ windowResizable: true
 windowTitle: Bastion Vale
 assetsDir: assets
 luaDir: .
+physics2D: false
+physics3D: false
 application:
   name: Bastion Vale
   identifier: org.doriax.bastionvale
