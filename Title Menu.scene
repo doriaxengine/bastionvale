@@ -1761,14 +1761,14 @@ entities:
         name: Lock Text 2
         components:
           transform:
-            position: [140, 66, 0]
+            position: [24, 100, 0]
             rotation: [1, 0, 0, 0]
             scale: [1, 1, 1]
-            worldPosition: [200, 454, 0]
+            worldPosition: [84, 488, 0]
             worldRotation: [1, 0, 0, 0]
             worldScale: [1, 1, 1]
-            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [140, 66, 0, 1]]
-            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [200, 454, 0, 1]]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [24, 100, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [84, 488, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
             visible: true
             billboardRotation: [1, 0, 0, 0]
@@ -1782,8 +1782,8 @@ entities:
               min: [0, 0, 0]
               max: [136, 15.535433, 0]
             worldAABB:
-              min: [200, 454, 0]
-              max: [336, 469.53543, 0]
+              min: [84, 488, 0]
+              max: [220, 503.53543, 0]
             texture: ~
             color: [0.80695224, 0.67244315, 0.49102086, 1]
             automaticFlipY: true
@@ -1801,7 +1801,7 @@ entities:
             anchorOffsetTop: 0
             anchorOffsetRight: 136
             anchorOffsetBottom: 18
-            positionOffset: [140, 66]
+            positionOffset: [24, 100]
             pivot: [0, 0]
             anchorPreset: TOP_LEFT
             usingAnchors: true
@@ -2323,4 +2323,4 @@ entities:
                 ptrTypeName: Button
                 value: 1024
                 defaultValue: 0
-shaderKeysHash: e07ca0b66a34baa86392a3cc2ff9600de58b4f6b
+shaderKeysHash: 0a116bb6fde09cf191203ba24e6a9baf8c155099
